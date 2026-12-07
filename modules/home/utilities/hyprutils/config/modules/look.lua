@@ -56,7 +56,7 @@ config({
         shadow = {
             enabled         = true,
             range           = 10,
-            render_power    = 6,
+            render_power    = 4,
             offset          = {0, 0},
             scale           = 1.0,
         },

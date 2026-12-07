@@ -39,8 +39,8 @@
     };
 
     browsers = {
-      qutebrowser.enable        = true;
-      qutebrowser.default       = true;
+      qutebrowser.enable        = false;
+      qutebrowser.default       = false;
       luakit.enable             = false;
       firefox.enable            = true;
     };
@@ -62,7 +62,7 @@
       _4ti2.enable              = true;
       gap.enable                = true;
       mathematica = {
-        enable  = true;
+        enable  = false;
         version = "15.0.1";
         hash    = "sha256-7N5FJoj0gTGNwY3Q+8hJGZi+ze6IRRMnwu6nLEv3cF4=";
       };
