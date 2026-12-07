@@ -1,0 +1,47 @@
+" tridactylrc: loaded at startup through the native messenger; reload with :source
+"
+" No `sanitise` here on purpose: it would wipe quickmarks saved from the browser.
+" To clear stale settings by hand, run :sanitise tridactyllocal and then :source.
+
+" --- Basics ---------------------------------------------------------------
+set newtab https://home.panos.wiki
+set editorcmd kitty -e nvim %f '+normal!%lGzv%c|'
+set smoothscroll true
+
+" --- Hints ----------------------------------------------------------------
+set hintchars asdfghjkl
+
+" --- Keys -----------------------------------------------------------------
+bind <Space> fillcmdline_notrail
+" Save the current page as a quickmark: press M, type a name, press Enter.
+" Open it with go<name> (this tab) or gn<name> (new tab).
+bind M fillcmdline quickmark
+
+" --- Search ---------------------------------------------------------------
+set searchengine duckduckgo
+set searchurls.np https://search.nixos.org/packages?query=%s
+set searchurls.aw https://wiki.archlinux.org/?search=%s
+set searchurls.you https://www.youtube.com/results?search_query=%s
+
+" --- Quickmarks (seed list; ones saved with M are kept in browser storage) -
+quickmark youtube https://www.youtube.com/
+quickmark git https://github.com/PanosEconomou
+quickmark mail https://mail.google.com/mail/u/0/#inbox
+quickmark tdl https://github.com/users/PanosEconomou/projects/3
+quickmark bright https://brightspace.nyu.edu/d2l/home
+quickmark albert https://albert.nyu.edu/albert_index.html
+quickmark cal https://calendar.google.com/calendar/u/0/r?pli=1
+quickmark slack https://app.slack.com/client/T03JL19TZHU/C03JC188971
+quickmark amazon https://www.amazon.com/
+quickmark reddit https://www.reddit.com/
+quickmark mon https://monkeytype.com/
+quickmark net https://www.netflix.com/browse
+quickmark notes https://notes.panos.wiki/
+quickmark hw https://wiki.hypr.land/
+quickmark arx https://arxiv.org/list/hep-th/new
+quickmark desmos https://www.desmos.com/calculator
+quickmark zoom https://app.zoom.us/wc/home
+quickmark sci https://www.desmos.com/scientific
+quickmark claude https://claude.ai/new
+quickmark overleaf https://www.overleaf.com/project
+quickmark proton https://mail.proton.me/u/2/inbox
