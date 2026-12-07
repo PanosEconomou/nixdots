@@ -40,9 +40,9 @@
 
     browsers = {
       qutebrowser.enable        = false;
-      qutebrowser.default       = false;
       luakit.enable             = false;
       firefox.enable            = true;
+      firefox.default           = true;
     };
 
     communication = {

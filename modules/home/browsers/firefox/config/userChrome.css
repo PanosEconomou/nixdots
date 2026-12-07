@@ -41,6 +41,20 @@
     opacity: 1;
 }
 
+/* The page area's top edge: recent Firefox versions leave a small gap between
+ * the page and its container (.browserContainer), which showed as a strip of
+ * a few pixels once the toolbars above it were hidden.
+ */
+.browserContainer {
+    padding: 0 !important;
+    border: none !important;
+}
+
+.browserStack {
+    margin: 0 !important;
+    border: none !important;
+}
+
 /* --- 3. Colors -------------------------------------------------------------
  * Firefox's own theme variables, set from the matugen palette. Fallbacks are
  * Dracula, like qutebrowser's theme.py. Variable names can change between
@@ -50,11 +64,12 @@
     --toolbar-bgcolor: var(--mg-background, #282a36) !important;
     --toolbar-color: var(--mg-foreground, #f8f8f2) !important;
 
-    /* the URL bar itself */
-    --toolbar-field-background-color: var(--mg-background-alt, #44475a) !important;
-    --toolbar-field-focus-background-color: var(--mg-background-alt, #44475a) !important;
-    --toolbar-field-color: var(--mg-foreground, #f8f8f2) !important;
-    --toolbar-field-focus-color: var(--mg-foreground, #f8f8f2) !important;
+    /* the URL bar itself, styled like Tridactyl's command line:
+       background color with primary text */
+    --toolbar-field-background-color: var(--mg-background, #282a36) !important;
+    --toolbar-field-focus-background-color: var(--mg-background, #282a36) !important;
+    --toolbar-field-color: var(--mg-primary, #bd93f9) !important;
+    --toolbar-field-focus-color: var(--mg-primary, #bd93f9) !important;
     --toolbar-field-focus-border-color: var(--mg-primary, #bd93f9) !important;
 
     /* the results dropdown */

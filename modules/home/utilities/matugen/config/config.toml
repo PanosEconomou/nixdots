@@ -13,10 +13,10 @@ post_hook   = "pkill -USR1 -f kitty"
 input_path  = "~/.config/matugen/templates/nvim-colors.lua"
 output_path = "~/.cache/matugen/lua/live/colors.lua"
 
-[ templates.qutebrowser ]
-input_path  = "~/.config/matugen/templates/qutebrowser-colors.json"
-output_path = "~/.local/state/qutebrowser/colors.json"
-post_hook   = "pgrep -f '[q]utebrowser-wrapped' >/dev/null && qutebrowser ':config-source --clear' >/dev/null 2>&1; true"
+# [ templates.qutebrowser ]
+# input_path  = "~/.config/matugen/templates/qutebrowser-colors.json"
+# output_path = "~/.local/state/qutebrowser/colors.json"
+# post_hook   = "pgrep -f '[q]utebrowser-wrapped' >/dev/null && qutebrowser ':config-source --clear' >/dev/null 2>&1; true"
 
 [ templates.tridactyl ]
 input_path  = "~/.config/matugen/templates/tridactyl-live.css"
