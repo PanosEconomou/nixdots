@@ -58,13 +58,95 @@
     --tridactyl-search-highlight-color: {{colors.inverse_primary.default.hex}};             /* selection */
     --tridactyl-search-highlight-active-color: {{colors.tertiary_container.default.hex}};   /* selection-bg */
 
-    /* --- Mode indicator (statusbar.normal.*) ------------------------- */
-    --tridactyl-status-bg: {{colors.surface.default.hex}};                /* background */
-    --tridactyl-status-fg: {{colors.on_surface.default.hex}};             /* foreground */
-    --tridactyl-status-border: 1px solid {{colors.surface_bright.default.hex}}; /* background-alt */
-    --tridactyl-status-border-radius: 8px;
-
     /* --- Tridactyl's own pages (new tab, help) ----------------------- */
     --tridactyl-highlight-box-bg: {{colors.surface_bright.default.hex}};  /* background-alt */
     --tridactyl-highlight-box-fg: {{colors.on_surface.default.hex}};
+}
+
+/* --- Mode border ---------------------------------------------------------
+ * Replaces qutebrowser's look.py: instead of a small label in the corner,
+ * Tridactyl's mode indicator becomes a frame around the page, colored by mode
+ * (colors follow look.py's MODE_COLORS). Clicks pass straight through it.
+ * Tridactyl marks the indicator with a class per mode: TridactylMode<mode>.
+ * The long selectors outrank Tridactyl's own indicator styles.
+ *
+ * How the frame is drawn: the indicator is a transparent box inset by the
+ * frame width with rounded corners, and a large box-shadow fills everything
+ * outside it. That gives rounded inner corners and square outer ones (which
+ * Hyprland's window rounding then clips).
+ */
+:root {
+    --mode-frame-width: 8px;
+    --mode-frame-radius: 12px; /* Hyprland rounding (20) minus the frame width */
+    --mode-frame-duration: 150ms;
+}
+
+:root > span.cleanslate.TridactylStatusIndicator.TridactylStatusIndicator {
+    --mode-frame-color: transparent;
+    inset: var(--mode-frame-width) !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: var(--mode-frame-radius) !important;
+    box-shadow: 0 0 0 calc(var(--mode-frame-width) * 4) var(--mode-frame-color) !important;
+    transition: box-shadow var(--mode-frame-duration) ease !important;
+    pointer-events: none !important;
+}
+
+/* hide the mode name itself */
+:root > span.cleanslate.TridactylStatusIndicator.TridactylStatusIndicator > select {
+    display: none !important;
+}
+
+/* insert: qutebrowser used the background color here, which is invisible
+   against most pages, so this uses primary instead. "input" is the same thing
+   entered through i / gi (Tridactyl's focusinput), where Tab cycles fields. */
+:root > span.cleanslate.TridactylStatusIndicator.TridactylModeinsert,
+:root > span.cleanslate.TridactylStatusIndicator.TridactylModeinput {
+    --mode-frame-color: {{colors.primary.default.hex}};
+}
+
+/* : command line (statusbar.command.bg = background). The command line isn't
+   a mode Tridactyl reports to the page, so this checks whether its frame is
+   showing instead. The extra class outranks the insert/input rules. */
+:root:has(> #cmdline_iframe:not(.hidden)) > span.cleanslate.TridactylStatusIndicator.TridactylStatusIndicator.TridactylStatusIndicator {
+    --mode-frame-color: {{colors.surface.default.hex}};
+}
+
+/* hints (hints.bg = background-attention) */
+:root > span.cleanslate.TridactylStatusIndicator.TridactylModehint {
+    --mode-frame-color: {{colors.primary_container.default.hex}};
+}
+
+/* ignore = qutebrowser's passthrough (passthrough-bg) */
+:root > span.cleanslate.TridactylStatusIndicator.TridactylModeignore {
+    --mode-frame-color: {{colors.on_tertiary_fixed.default.hex}};
+}
+
+/* visual = qutebrowser's caret (caret-bg) */
+:root > span.cleanslate.TridactylStatusIndicator.TridactylModevisual {
+    --mode-frame-color: {{colors.secondary_container.default.hex}};
+}
+
+/* --- Command line spacing --------------------------------------------------
+ * Same padding as qutebrowser's status bar (8px). Scoped to Tridactyl's own
+ * documents so pages with these ids aren't affected.
+ */
+:root.TridactylOwnNamespace {
+    --tridactyl-cmplt-option-height: 1.8em;
+}
+
+:root.TridactylOwnNamespace #command-line-holder {
+    padding: 8px 8px !important;
+}
+
+:root.TridactylOwnNamespace #completions .sectionHeader {
+    padding: 6px 8px !important;
+}
+
+:root.TridactylOwnNamespace #completions table tr td:first-child {
+    padding-left: 8px !important;
 }

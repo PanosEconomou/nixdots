@@ -62,9 +62,8 @@ bind gK tabmove -1
 " Tridactyl caches the theme, so reload it after a wallpaper change with ,c
 colourscheme live
 bind ,c colourscheme live
-" Once the Hyprland border shows the mode (Phase 4), the corner indicator is
-" redundant. Uncomment to hide it:
-" set modeindicator false
+" The theme turns the mode indicator into a colored frame around the page,
+" so keep it on (set modeindicator false would remove the frame too).
 
 " --- Search ---------------------------------------------------------------
 set searchengine duckduckgo

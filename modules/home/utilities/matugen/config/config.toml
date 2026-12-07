@@ -21,3 +21,7 @@ post_hook   = "pgrep -f '[q]utebrowser-wrapped' >/dev/null && qutebrowser ':conf
 [ templates.tridactyl ]
 input_path  = "~/.config/matugen/templates/tridactyl-live.css"
 output_path = "~/.config/tridactyl/themes/live.css"
+
+[ templates.firefox ]
+input_path  = "~/.config/matugen/templates/firefox-colors.css"
+output_path = "~/.config/mozilla/firefox/pano/chrome/matugen.css"
