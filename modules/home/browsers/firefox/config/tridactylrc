@@ -10,12 +10,61 @@ set smoothscroll true
 
 " --- Hints ----------------------------------------------------------------
 set hintchars asdfghjkl
+" Show hint labels in lowercase (they are typed in lowercase either way)
+set hintuppercase false
+" Only the labels: don't tint or outline the hinted links themselves.
+" (Takes effect on pages loaded after this is set.)
+set hintstyles.fg none
+set hintstyles.bg none
+set hintstyles.outline none
 
 " --- Keys -----------------------------------------------------------------
 bind <Space> fillcmdline_notrail
+" O opens a URL or search in a new tab, as in qutebrowser (t does the same)
+bind O fillcmdline tabopen
 " Save the current page as a quickmark: press M, type a name, press Enter.
 " Open it with go<name> (this tab) or gn<name> (new tab).
 bind M fillcmdline quickmark
+
+" Insert mode: Tridactyl enters it by itself whenever a text field has focus.
+" Pages are not allowed to focus fields by themselves (like qutebrowser's
+" input.insert_mode.auto_load false), so you start in normal mode.
+" i jumps into the biggest text field. Binding it also stops "type anywhere
+" to search" pages (DuckDuckGo, Claude) from receiving the i and typing it.
+set allowautofocus false
+bind i focusinput -b
+
+" The start page is type-anywhere-to-search, so it opens in ignore mode:
+" every key goes to the page. Escape leaves to normal mode, i comes back.
+autocmd DocStart ^https://home\.panos\.wiki mode ignore
+" In normal mode there, i goes back to ignore mode.
+bindurl home\.panos\.wiki i mode ignore
+" Escape there backs out one step: if the search box is open, the page gets the
+" Escape and closes it; otherwise it switches to normal mode.
+bindurl home\.panos\.wiki --mode=ignore <Escape> js (d => d && d.open ? document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true})) : tri.excmds.mode("normal"))(document.querySelector("search-component")?.openOrClosedShadowRoot?.querySelector(".dialog"))
+" The start page may focus its own search box
+seturl home\.panos\.wiki allowautofocus true
+" Overleaf's editor manages its own focus
+seturl overleaf\.com allowautofocus true
+
+" Passthrough (Tridactyl's "ignore" mode): every key goes to the page.
+" Shift+I enters it; Shift+Escape leaves (Tridactyl's default).
+bind I mode ignore
+
+" Tabs, as in qutebrowser: J/K switch to next/previous, gJ/gK move the tab
+bind J tabnext
+bind K tabprev
+bind gJ tabmove +1
+bind gK tabmove -1
+
+" --- Theme ---------------------------------------------------------------
+" matugen writes themes/live.css (next to this file) from the wallpaper.
+" Tridactyl caches the theme, so reload it after a wallpaper change with ,c
+colourscheme live
+bind ,c colourscheme live
+" Once the Hyprland border shows the mode (Phase 4), the corner indicator is
+" redundant. Uncomment to hide it:
+" set modeindicator false
 
 " --- Search ---------------------------------------------------------------
 set searchengine duckduckgo

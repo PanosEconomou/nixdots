@@ -92,8 +92,15 @@ in
 
           "browser.aboutConfig.showWarning" = false;
 
-          # Needed for userChrome.css in Phase 2
+          # Load chrome/userChrome.css
           "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+
+          # Hyprland manages the window: no window buttons in the title bar
+          "browser.tabs.inTitlebar"          = 0;
+
+          # Browser Toolbox (Ctrl+Alt+Shift+I) for inspecting Firefox's own UI
+          "devtools.chrome.enabled"          = true;
+          "devtools.debugger.remote-enabled" = true;
         };
 
         search = {
@@ -114,6 +121,10 @@ in
     # Edit tridactylrc in the repo, reload in the browser with :source.
     # Quickmarks are seeded there and saved from the browser with M.
     xdg.configFile."tridactyl/tridactylrc".source = link "tridactylrc";
+
+    # Edit userChrome.css in the repo, restart Firefox to apply
+    home.file."${config.programs.firefox.configPath}/pano/chrome/userChrome.css".source =
+      link "userChrome.css";
 
     xdg.mimeApps = lib.mkIf cfg.default {
       enable = true;

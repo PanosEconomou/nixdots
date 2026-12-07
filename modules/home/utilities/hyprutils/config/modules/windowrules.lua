@@ -41,6 +41,12 @@ rule({
     opacity         = 0.92,
 })
 
+-- Make firefox transparent
+rule({
+    match           = { class = "firefox" },
+    opacity         = 0.92,
+})
+
 -- Make marktext transparent and titleless 
 rule({
     match           = { class = "marktext" },

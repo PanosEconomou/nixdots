@@ -1,0 +1,29 @@
+/* userChrome.css: Firefox UI styling.
+ * Symlinked from the nixdots repo; restart Firefox to apply changes.
+ * Inspect and test selectors live with the Browser Toolbox (Ctrl+Alt+Shift+I).
+ */
+
+/* --- 1. No tab strip: Tridactyl's `b` is the tab switcher ---------------- */
+#TabsToolbar {
+  visibility: collapse !important;
+}
+
+/* --- 2. URL bar only while focused (Ctrl+L) ------------------------------
+ * The bar slides out of view rather than being collapsed, so it can still
+ * take focus. Set --navbar-height to your bar's real height (check it in the
+ * Browser Toolbox).
+ */
+:root {
+  --navbar-height: 44px;
+}
+
+#nav-bar {
+  margin-top: calc(-1 * var(--navbar-height)) !important;
+  opacity: 0;
+  transition: margin-top 120ms ease, opacity 120ms ease;
+}
+
+#navigator-toolbox:focus-within #nav-bar {
+  margin-top: 0 !important;
+  opacity: 1;
+}
