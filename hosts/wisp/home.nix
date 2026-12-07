@@ -62,9 +62,9 @@
       _4ti2.enable              = true;
       gap.enable                = true;
       mathematica = {
-        enable  = false;
-        version = "15.0.1";
-        hash    = "sha256-7N5FJoj0gTGNwY3Q+8hJGZi+ze6IRRMnwu6nLEv3cF4=";
+        enable    = true;
+        version   = "15.0.1";
+        hash    = "sha256-zeKLbURDBNYC+SNyrpTWScptBa2OrTkRGsYMB0nCcZU=";
       };
     };
 

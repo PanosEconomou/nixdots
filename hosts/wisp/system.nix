@@ -17,6 +17,7 @@
       laptop_power.enable   = true;
       intel_graphics.enable = true;
       printing.enable       = true;
+      firmware.enable       = true;
     };
 
     utilities = {
