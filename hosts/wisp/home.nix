@@ -77,6 +77,7 @@
       web.enable                = true;
       julia.enable              = true;
       js.enable                 = true;
+      codex.enable              = true;
     };
   };
 }
