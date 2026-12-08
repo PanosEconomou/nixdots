@@ -61,6 +61,7 @@
       latex.enable              = true;
       _4ti2.enable              = true;
       gap.enable                = true;
+      geogebra.enable           = true;
       mathematica = {
         enable    = true;
         version   = "15.0.1";
