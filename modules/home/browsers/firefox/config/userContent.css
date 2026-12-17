@@ -1,0 +1,67 @@
+/* userContent.css: web page styling.
+ * Symlinked from the nixdots repo; restart Firefox to apply changes.
+ */
+
+/* Same matugen palette as userChrome.css; Dracula fallbacks if missing */
+
+@-moz-document domain("duckduckgo.com") {
+  :root {
+    --ddg-bg:     var(--mg-background, #282a36);
+    --ddg-accent: var(--mg-primary, #bd93f9);
+    /* cards: the background nudged slightly towards the text color */
+    --ddg-card:   color-mix(in srgb, var(--ddg-bg), var(--mg-foreground, #f8f8f2) 6%);
+    /* selected result: the card tinted with the accent */
+    --ddg-focus: color-mix(in srgb, var(--ddg-card), var(--ddg-accent) 22%);
+  }
+
+  body, #header_wrapper {
+    background: var(--ddg-bg) !important;
+  }
+
+  article {
+    background: var(--ddg-card) !important;
+    border-radius: 12px !important;
+    padding: 16px 20px !important;
+    margin-bottom: 12px !important;
+    transition: background-color 200ms ease !important;
+  }
+
+  /* the result j/k is on */
+  article:focus-within {
+    background: var(--ddg-focus) !important;
+  }
+
+  article h2 a {
+    color: var(--ddg-accent) !important;
+  }
+
+  /* --- Less clutter --- */
+
+  /* Video, image and news carousels between results (the tabs still work) */
+  li:has(h2 a:is([href*="iax=videos"], [href*="iax=images"], [href*="iar=news"])),
+  /* "Searches related to ..." */
+  li:has(a[href*="origin=related"]),
+  /* "Protection. Privacy. Peace of mind." */
+  a[href="/compare-privacy"],
+  /* The promo box under the results */
+  div:has(> a[href="https://duckduckgo.com/collaborations"]) {
+    display: none !important;
+  }
+
+  /* Filter bar: dimmed until you use it */
+  #react-layout nav {
+    opacity: 0.4;
+    transition: opacity 120ms ease;
+  }
+  #react-layout nav:is(:hover, :focus-within) {
+    opacity: 1;
+  }
+
+  /* Each result's "..." menu: only on hover or when selected */
+  li > article button {
+    opacity: 0;
+  }
+  li > article:is(:hover, :focus-within) button {
+    opacity: 1;
+  }
+}

@@ -26,6 +26,13 @@ bind O fillcmdline tabopen
 " Open it with go<name> (this tab) or gn<name> (new tab).
 bind M fillcmdline quickmark
 
+" Find in page
+bind / fillcmdline find
+bind ? fillcmdline find --reverse
+bind n findnext --search-from-view
+bind N findnext --search-from-view --reverse
+bind , nohlsearch
+
 " Insert mode: Tridactyl enters it by itself whenever a text field has focus.
 " Pages are not allowed to focus fields by themselves (like qutebrowser's
 " input.insert_mode.auto_load false), so you start in normal mode.
@@ -70,6 +77,10 @@ set searchengine duckduckgo
 set searchurls.np https://search.nixos.org/packages?query=%s
 set searchurls.aw https://wiki.archlinux.org/?search=%s
 set searchurls.you https://www.youtube.com/results?search_query=%s
+unbindurl ^https://duckduckgo\.com j
+unbindurl ^https://duckduckgo\.com k
+bindurl ^https://duckduckgo\.com j js (() => { const r = [...document.querySelectorAll('article h2 a')].filter(a => a.getClientRects().length); const i = r.findIndex(a => a.closest('article').contains(document.activeElement)); if (r.length && i === r.length - 1) { document.querySelector('#more-results')?.click(); return; } const n = r[i + 1]; if (n) { n.focus({ preventScroll: true }); n.closest('article').scrollIntoView({ block: 'center' }); } })()
+bindurl ^https://duckduckgo\.com k js (() => { const r = [...document.querySelectorAll('article h2 a')].filter(a => a.getClientRects().length); const i = r.findIndex(a => a.closest('article').contains(document.activeElement)); const n = r[Math.max(i - 1, 0)]; if (n) { n.focus({ preventScroll: true }); n.closest('article').scrollIntoView({ block: 'center' }); } })()
 
 " --- Quickmarks (seed list; ones saved with M are kept in browser storage) -
 quickmark youtube https://www.youtube.com/

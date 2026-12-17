@@ -19,6 +19,13 @@ let
     youtube      = engine "YouTube"      "you" "https://www.youtube.com/results?search_query={searchTerms}";
   };
 
+  # configPath can be absolute or relative to home, depending on the HM version
+  configPath = config.programs.firefox.configPath;
+  chromeDir  =
+    (if lib.hasPrefix "/" configPath
+     then configPath
+     else "${config.home.homeDirectory}/${configPath}") + "/pano/chrome";
+
 in
 {
   options.pantry.home.browsers.firefox = {
@@ -71,6 +78,12 @@ in
           ];
         };
       };
+      
+      # Download PDFs and open them in the system's default viewer
+      policies.Handlers.mimeTypes."application/pdf" = {
+        action = "useSystemDefault";
+        ask    = false;
+      };
 
       profiles.pano = {
         id        = 0;
@@ -78,27 +91,27 @@ in
 
         extensions.packages = with addons; [
           ublock-origin
-          tridactyl
-          browserpass
+            tridactyl
+            browserpass
         ];
 
         settings = {
-          # Without this, extensions installed by Home Manager start out disabled
+# Without this, extensions installed by Home Manager start out disabled
           "extensions.autoDisableScopes"   = 0;
 
-          # Start on the home page, no session restore
+# Start on the home page, no session restore
           "browser.startup.page"           = 1;
           "browser.startup.homepage"       = "https://home.panos.wiki";
 
           "browser.aboutConfig.showWarning" = false;
 
-          # Load chrome/userChrome.css
+# Load chrome/userChrome.css
           "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
 
-          # Hyprland manages the window: no window buttons in the title bar
+# Hyprland manages the window: no window buttons in the title bar
           "browser.tabs.inTitlebar"          = 0;
 
-          # Browser Toolbox (Ctrl+Alt+Shift+I) for inspecting Firefox's own UI
+# Browser Toolbox (Ctrl+Alt+Shift+I) for inspecting Firefox's own UI
           "devtools.chrome.enabled"          = true;
           "devtools.debugger.remote-enabled" = true;
         };
@@ -112,28 +125,34 @@ in
       };
     };
 
-    # Fill logins from pass; decrypts through the existing gpg-agent
+# Fill logins from pass; decrypts through the existing gpg-agent
     programs.browserpass = {
       enable   = true;
       browsers = [ "firefox" ];
     };
 
-    # Edit tridactylrc in the repo, reload in the browser with :source.
-    # Quickmarks are seeded there and saved from the browser with M.
+# Edit tridactylrc in the repo, reload in the browser with :source.
+# Quickmarks are seeded there and saved from the browser with M.
     xdg.configFile."tridactyl/tridactylrc".source = link "tridactylrc";
 
-    # Edit userChrome.css in the repo, restart Firefox to apply
-    home.file."${config.programs.firefox.configPath}/pano/chrome/userChrome.css".source =
-      link "userChrome.css";
+# Edit userChrome.css in the repo, restart Firefox to apply
+    home.file."${config.programs.firefox.configPath}/pano/chrome/userChrome.css".source = link "userChrome.css";
+# Web pages resolve @import through symlinks, so a relative path to
+# matugen.css would point into the repo. Generate absolute ones instead.
+    home.file."${configPath}/pano/chrome/sites.css".source = link "userContent.css";
+    home.file."${configPath}/pano/chrome/userContent.css".text = ''
+      @import url("file://${chromeDir}/matugen.css");
+    @import url("file://${chromeDir}/sites.css");
+    '';
 
     xdg.mimeApps = lib.mkIf cfg.default {
       enable = true;
       defaultApplications = lib.genAttrs [
         "text/html"
-        "x-scheme-handler/http"
-        "x-scheme-handler/https"
-        "x-scheme-handler/about"
-        "x-scheme-handler/unknown"
+          "x-scheme-handler/http"
+          "x-scheme-handler/https"
+          "x-scheme-handler/about"
+          "x-scheme-handler/unknown"
       ] ( _: [ "firefox.desktop" ]);
     };
   };
