@@ -31,7 +31,7 @@ bind / fillcmdline find
 bind ? fillcmdline find --reverse
 bind n findnext --search-from-view
 bind N findnext --search-from-view --reverse
-bind , nohlsearch
+bind ,, nohlsearch
 
 " Insert mode: Tridactyl enters it by itself whenever a text field has focus.
 " Pages are not allowed to focus fields by themselves (like qutebrowser's
@@ -72,8 +72,13 @@ bind ,c colourscheme live
 " The theme turns the mode indicator into a colored frame around the page,
 " so keep it on (set modeindicator false would remove the frame too).
 
+" DDG colours: read matugen's palette on page load, and again whenever
+" the tab or window gets focus, so a new wallpaper shows without a restart
+command ddgcolors js (() => { const load = async () => { const r = await tri.native.read('~/.config/mozilla/firefox/pano/chrome/matugen.css'); for (const m of (r.content || '').matchAll(/(--mg-[\w-]+)\s*:\s*([^;]+);/g)) document.documentElement.style.setProperty(m[1], m[2].trim()); }; load(); if (!window.ddgColors) { window.ddgColors = true; window.addEventListener('focus', load); } })()
+autocmd DocStart ^https://duckduckgo\.com ddgcolors
+
 " --- Search ---------------------------------------------------------------
-set searchengine duckduckgo
+set searchurls.duckduckgo https://duckduckgo.com/?q=%s&kae=d&km=m&kbg=-1&kbe=0&kbl=0&k1=-1&kv=-1&kak=-1&kax=-1&kaq=-1&kao=-1&kau=-1
 set searchurls.np https://search.nixos.org/packages?query=%s
 set searchurls.aw https://wiki.archlinux.org/?search=%s
 set searchurls.you https://www.youtube.com/results?search_query=%s

@@ -18,6 +18,12 @@
     background: var(--ddg-bg) !important;
   }
 
+  /* DDG's dark theme paints its own layers over the page: make them see-through */
+  .site-wrapper,
+  body :has(article) {
+    background: transparent !important;
+  }
+
   article {
     background: var(--ddg-card) !important;
     border-radius: 12px !important;
